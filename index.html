@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SORA - Student Opinion & Reflection Area</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('welcome');return false;">✦ SORA</a>
+    <span class="top-note">Student Opinion & Reflection Area</span>
+    <button id="topBack" onclick="goBack()" hidden>← Kembali</button>
+  </header>
+
+  <main>
+    <section class="page active" id="welcome">
+      <div class="hero-copy">
+        <div class="eyebrow">RUANG ASPIRASI DIGITAL SISWA</div>
+        <h1>Suaramu punya<br><span>arti.</span> Perubahan<br>dimulai dari sini.</h1>
+        <p class="hero-desc">Sampaikan pengalaman belajar, bagikan ide, dan bantu ciptakan suasana kelas yang lebih baik. Aman, nyaman, dan tanpa perlu mencantumkan nama.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="showPage('roles')">Mulai Sekarang →</button>
+        </div>
+        <div class="trust-row">🔒 Anonim　 •　 💬 Suara didengar　 •　 🌱 Untuk perubahan</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit"></div>
+        <div class="hero-illustration">
+          <div class="illus-window">
+            <div class="paper">
+              <div class="paper-line wide"></div>
+              <div class="paper-line"></div>
+              <div class="paper-line short"></div>
+              <div class="paper-check">✓</div>
+            </div>
+          </div>
+          <div class="student student-one"><div class="hair"></div><div class="face">☺</div><div class="body">S</div></div>
+          <div class="student student-two"><div class="hair"></div><div class="face">☺</div><div class="body">✦</div></div>
+        </div>
+        <div class="float-card">Speak. Reflect. Improve.</div>
+      </div>
+      <div class="hero-bottom">
+        <span>01　Bagikan pengalaman</span>
+        <span>02　Didengar dengan baik</span>
+        <span>03　Wujudkan perbaikan</span>
+      </div>
+    </section>
+
+    <section class="page centered-page" id="roles">
+      <div class="section-heading">
+        <div class="eyebrow">SELAMAT DATANG DI SORA</div>
+        <h2>Masuk sebagai <span>siapa?</span></h2>
+        <p>Pilih peranmu untuk melanjutkan ke ruang SORA.</p>
+      </div>
+      <div class="role-grid">
+        <button class="role-card" onclick="openStudent()">
+          <span class="role-icon">✎</span><b>Siswa</b>
+          <small>Kirim aspirasi secara anonim</small><span class="role-arrow">→</span>
+        </button>
+        <button class="role-card" onclick="openLogin('teacher')">
+          <span class="role-icon">▣</span><b>Guru</b>
+          <small>Lihat evaluasi khusus untukmu</small><span class="role-arrow">→</span>
+        </button>
+        <button class="role-card" onclick="openLogin('admin')">
+          <span class="role-icon">⌘</span><b>Admin</b>
+          <small>Kelola seluruh aspirasi SORA</small><span class="role-arrow">→</span>
+        </button>
+      </div>
+      <div class="privacy-note">🔐 Identitas siswa tidak diminta dalam formulir aspirasi.</div>
+    </section>
+
+    <section class="page form-page" id="student">
+      <div class="form-intro">
+        <div class="eyebrow">RUANG SISWA · ANONIM</div>
+        <h2>Bagikan <span>suaramu.</span></h2>
+        <p>Ceritakan pengalaman belajarmu dengan jujur dan tetap saling menghargai.</p>
+        <div class="privacy-card">🔒 Identitasmu dirahasiakan</div>
+      </div>
+      <form class="feedback-form" id="feedbackForm">
+        <div class="form-top"><b>✦ SORA</b><span class="anon-pill">● Anonim</span></div>
+        <h3>Aspirasi Siswa</h3>
+        <p class="form-sub">Isi formulir berikut sesuai pengalamanmu.</p>
+
+        <label for="subject">Mata Pelajaran</label>
+        <select id="subject" required><option value="">Pilih mata pelajaran</option></select>
+
+        <label for="teacher">Guru</label>
+        <select id="teacher" required disabled>
+          <option value="">Pilih mata pelajaran terlebih dahulu</option>
+        </select>
+
+        <label>Bagaimana pengalaman belajarmu?</label>
+        <div class="rating" id="ratingChoices">
+          <button type="button" data-rate="1">★</button>
+          <button type="button" data-rate="2">★</button>
+          <button type="button" data-rate="3">★</button>
+          <button type="button" data-rate="4">★</button>
+          <button type="button" data-rate="5">★</button>
+          <span id="ratingText">Pilih 1–5</span>
+        </div>
+
+        <label for="category">Kategori aspirasi</label>
+        <select id="category" required>
+          <option value="">Pilih kategori</option>
+          <option>Pemahaman materi</option>
+          <option>Kecepatan mengajar</option>
+          <option>Metode pembelajaran</option>
+          <option>Tugas dan penilaian</option>
+          <option>Komunikasi di kelas</option>
+          <option>Apresiasi</option>
+          <option>Lainnya</option>
+        </select>
+
+        <label for="message">Ceritakan pengalamanmu</label>
+        <textarea id="message" maxlength="700" required placeholder="Tuliskan hal yang ingin kamu sampaikan secara jelas dan sopan..."></textarea>
+
+        <label for="suggestion">Saran perbaikan (opsional)</label>
+        <input id="suggestion" maxlength="350" placeholder="Apa yang bisa ditingkatkan?">
+
+        <button class="btn primary submit-btn" type="submit">Kirim Aspirasi Anonim →</button>
+        <small class="form-foot">Gunakan bahasa yang sopan. Hindari hinaan dan informasi pribadi.</small>
+      </form>
+    </section>
+
+    <section class="page centered-page" id="login">
+      <div class="login-card">
+        <div class="login-symbol" id="loginSymbol">▣</div>
+        <div class="eyebrow" id="loginEyebrow">AREA TERBATAS</div>
+        <h2 id="loginTitle">Login Guru</h2>
+        <p id="loginDesc">Masuk untuk melihat aspirasi yang ditujukan kepadamu.</p>
+        <form id="loginForm">
+          <div id="adminNameWrap" hidden>
+            <label for="adminName">Nama Admin</label>
+            <select id="adminName">
+              <option value="">Pilih nama admin</option>
+              <option>Yuni</option><option>Ayfa</option><option>Kalea</option>
+              <option>Naila</option><option>Azkiya</option>
+            </select>
+          </div>
+          <div id="teacherNameWrap">
+            <label for="teacherName">Nama Guru</label>
+            <select id="teacherName"><option value="">Pilih nama guru</option></select>
+          </div>
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Masukkan password" required>
+          <p class="login-error" id="loginError"></p>
+          <button class="btn primary full-btn" type="submit">Masuk ke Dashboard →</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page dashboard-page" id="dashboard">
+      <div class="dashboard-head">
+        <div>
+          <div class="eyebrow" id="dashEyebrow">DASHBOARD</div>
+          <h2 id="dashTitle">Ringkasan Aspirasi</h2>
+          <p id="dashSubtitle">Pantau masukan pembelajaran.</p>
+        </div>
+        <button class="btn outline-btn" onclick="logout()">Keluar ↗</button>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="dashboard-content">
+        <div class="panel chart-panel">
+          <div class="panel-heading">
+            <div><b id="listTitle">Aspirasi Terbaru</b><small id="listCaption">Masukan siswa</small></div>
+            <span class="live-dot">● LOKAL</span>
+          </div>
+          <div class="filter-row" id="adminFilters" hidden>
+            <select id="filterSubject"><option value="">Semua mapel</option></select>
+            <select id="filterTeacher"><option value="">Semua guru</option></select>
+          </div>
+          <div class="feedback-list" id="feedbackList"></div>
+        </div>
+        <div class="panel side-panel">
+          <div class="panel-heading"><b>Ringkasan</b></div>
+          <div id="summaryContent"></div>
+          <div class="notice-box">💡 Gunakan aspirasi sebagai bahan refleksi. Fokus pada masukan yang membangun.</div>
+        </div>
+      </div>
+      <div class="dashboard-footer">
+        <span>✦ SORA · Speak. Reflect. Improve.</span>
+        <span id="dashCount"></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
